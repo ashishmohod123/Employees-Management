@@ -1,0 +1,40 @@
+{% load static %} 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employees</title>
+    <link rel="stylesheet" href="{% static 'employees/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Employee List</h1>
+
+        <a href="/add/" class="add-btn">Add Employee</a>
+
+        <table class="excel-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in employees %}
+                <tr>
+                    <td>{{ e.id }}</td>
+                    <td>{{ e.name }}</td>
+                    <td>{{ e.email }}</td>
+                    <td>{{ e.department }}</td>
+                    <td>{{ e.salary }}</td>
+                    <td><a href="/edit/{{ e.id }}/" class="edit-btn">Edit</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
